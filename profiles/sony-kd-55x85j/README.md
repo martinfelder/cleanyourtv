@@ -25,3 +25,21 @@ Voraussetzung sind der installierte CleanYourTV-Launcher und die eingerichteten 
 3. Öffne **Eingänge** im Launcher, wähle einen belegten HDMI-Anschluss und anschließend **Live-TV**. Prüfe mit der Sony-Fernbedienung auch die Home- und die Eingangstaste. Das Profil deaktiviert keine Pakete und belegt keine Tasten um.
 
 Für die eingebauten Launcher-Einstellungen verwende `tools/theme.sh --reset`. Ein vorheriges Theme kannst du mit `tools/theme.sh` und dessen Ordner erneut übertragen. Die Paketliste anderer VH2-Geräte dient als Referenz für eine spätere, separat gewählte Bereinigung.
+
+## HDMI 2 beim Aufwachen aus dem Standby wiederherstellen
+
+Für den Standby installiert dieser Fork das Zusatzmodul **Open on wake** mit einem eigenen Befehl. Das Modul speichert den HDMI-Eingang auf dem Fernseher. Verwende den Branch `sony-kd-55x85j`, öffne das Hauptverzeichnis des Forks und setze `TV_HOST` wie in Schritt 1. Zum Bauen brauchst du JDK 17 und das Android SDK 34. Auf dem für diesen Sony eingerichteten Mac liegen beide unter den folgenden Homebrew-Pfaden.
+
+```sh
+export JAVA_HOME=/opt/homebrew/opt/openjdk@17
+export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
+addons/wake-app/build-and-install.sh \
+  --app com.sony.dtv.tvx \
+  --link 'content://android.media.tv/passthrough/com.sony.dtv.tvinput.external%2F.ExternalTvInputService%2FHW3'
+```
+
+Das Skript baut das Modul, installiert es auf dem Sony und startet den Dienst, der beim Aufwachen HDMI 2 öffnet. Wenn das Modul schon eingerichtet war, prüfe in **Open on wake**, ob der Schalter eingeschaltet ist und die Wartezeit auf **0 Sekunden** steht.
+
+**Funktionstest:** Schalte die Quickline-Box ein und öffne auf dem Sony den CleanYourTV-Startbildschirm. Versetze den Fernseher mit einem kurzen Druck auf die Ein/Aus-Taste in den Standby und schalte ihn nach einigen Sekunden wieder ein. Das Quickline-Bild sollte ohne Tastendruck zur Quellenwahl erscheinen. Auf diesem KD-55X85J wurde der Wechsel vom Startbildschirm über Standby zu HDMI 2 am aktiven Sony-Eingang `ExternalTvInputService/HW3` bestätigt.
+
+Zum Abschalten der Standby-Automatik öffne **Open on wake** auf dem Fernseher und schalte die Funktion aus. Der Start nach einem vollständigen Neustart wird separat über `boot_to_live_tv` im Launcher-Profil gesteuert. [Anleitung zum Zusatzmodul](../../addons/wake-app/README.md)

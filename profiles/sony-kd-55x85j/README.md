@@ -1,6 +1,6 @@
 # Sony BRAVIA KD-55X85J
 
-Dieses Launcher-Profil übernimmt die Sony-TV-App aus den [Erfahrungsberichten zur Plattform BRAVIA 4K VH2](../../examples/sony-bravia-4k-vh2/debloat.txt). Über **Eingänge** erreichst du die vom Fernseher gemeldeten HDMI-Quellen und Live-TV. Die Sony-TV-App wird deshalb im App-Raster ausgeblendet. Der Test am KD-55X85J steht aus.
+Dieses Launcher-Profil übernimmt die Sony-TV-App aus den [Erfahrungsberichten zur Plattform BRAVIA 4K VH2](../../examples/sony-bravia-4k-vh2/debloat.txt). Über **Eingänge** erreichst du die vom Fernseher gemeldeten HDMI-Quellen und Live-TV. Die erste Kachel **Quickline TV** öffnet HDMI 2. Auf diesem KD-55X85J meldet Sony dafür den Eingang `ExternalTvInputService/HW3`. Bild und Ton der Quickline-Box wurden an diesem Anschluss bestätigt.
 
 ## Profil anwenden
 

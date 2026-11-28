@@ -1,5 +1,16 @@
 {
   "live_tv_package": "com.sony.dtv.tvx",
-  "hidden_apps": ["com.sony.dtv.tvx"],
+  "dock_apps": [
+    "com.sony.dtv.tvx",
+    "com.netflix.ninja",
+    "com.amazon.amazonvideo.livingroom",
+    "com.google.android.youtube.tv",
+    "in.startv.hotstar"
+  ],
+  "app_labels": ["com.sony.dtv.tvx=Quickline TV"],
+  "app_banners": ["com.sony.dtv.tvx=banner_tv"],
+  "launch_actions": [
+    "com.sony.dtv.tvx=input:com.sony.dtv.tvinput.external/.ExternalTvInputService/HW3"
+  ],
   "show_inputs_pill": true
 }

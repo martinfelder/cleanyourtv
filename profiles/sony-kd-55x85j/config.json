@@ -12,5 +12,6 @@
   "launch_actions": [
     "com.sony.dtv.tvx=input:com.sony.dtv.tvinput.external/.ExternalTvInputService/HW3"
   ],
+  "stock_home_redirect": "com.google.android.apps.tv.launcherx",
   "show_inputs_pill": true
 }

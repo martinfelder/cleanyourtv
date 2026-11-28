@@ -1,0 +1,22 @@
+# Persönliche Bereinigung für den Sony KD-55X85J (BRAVIA 4K VH2)
+# Anwendung und Wiederherstellung stehen in der README.md in diesem Ordner.
+
+# Sony-Promos und Demo-Modus
+com.sony.dtv.promos
+com.sony.dtv.sonyselect
+com.sony.dtv.sonytab
+com.sony.dtv.demosupport
+com.sony.dtv.demosystemsupport
+com.sony.dtv.multiscreendemo
+
+# Samba TV
+tv.samba.ssm
+tv.samba.ssm.ui
+
+# Weitere abgewählte Apps
+com.sony.dtv.notificationcenter  # BRAVIA Notifications
+com.sony.dtv.calibrationmonitor  # Calman for BRAVIA
+com.viki.android                 # Rakuten Viki
+com.sonypicturescore             # Sony Pictures Core
+com.sony.dtv.ecodashboard        # Eco Dashboard
+com.sony.dtv.livingfit           # Living Decor

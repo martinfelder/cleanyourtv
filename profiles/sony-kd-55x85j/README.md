@@ -43,3 +43,23 @@ Das Skript baut das Modul, installiert es auf dem Sony und startet den Dienst, d
 **Funktionstest:** Schalte die Quickline-Box ein und öffne auf dem Sony den CleanYourTV-Startbildschirm. Versetze den Fernseher mit einem kurzen Druck auf die Ein/Aus-Taste in den Standby und schalte ihn nach einigen Sekunden wieder ein. Das Quickline-Bild sollte ohne Tastendruck zur Quellenwahl erscheinen. Auf diesem KD-55X85J wurde der Wechsel vom Startbildschirm über Standby zu HDMI 2 am aktiven Sony-Eingang `ExternalTvInputService/HW3` bestätigt.
 
 Zum Abschalten der Standby-Automatik öffne **Open on wake** auf dem Fernseher und schalte die Funktion aus. Der Start nach einem vollständigen Neustart wird separat über `boot_to_live_tv` im Launcher-Profil gesteuert. [Anleitung zum Zusatzmodul](../../addons/wake-app/README.md)
+
+## Persönliche App-Bereinigung erneut anwenden
+
+Die [Paketliste für diesen Sony](debloat.txt) enthält die 14 auf diesem Gerät bewusst deaktivierten Pakete. Setze `TV_HOST` wie in Schritt 1 und führe im Hauptverzeichnis des Forks folgenden Befehl aus, etwa nach einem Werksreset:
+
+```sh
+tools/disable.sh profiles/sony-kd-55x85j/debloat.txt
+```
+
+Nach einem Firmware-Update kannst du zuerst prüfen, welche Pakete wieder aktiviert wurden:
+
+```sh
+tools/venv/bin/python -I tools/check.py profiles/sony-kd-55x85j/debloat.txt com.google.android.apps.tv.launcherx
+```
+
+Um eine mit dieser Liste ausgeführte Bereinigung rückgängig zu machen, behalte das vom Skript auf dem Mac unter `~/.cleanyourtv/` gespeicherte Wiederherstellungsprotokoll und verwende dieselbe Liste:
+
+```sh
+tools/restore.sh profiles/sony-kd-55x85j/debloat.txt
+```

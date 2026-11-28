@@ -21,6 +21,8 @@
 
 ## Start here
 
+[Sony BRAVIA KD-55X85J · Launcher-Profil und Einrichtung](profiles/sony-kd-55x85j/README.md)
+
 | You have | Go to |
 |---|---|
 | **An Android TV or Google TV** | [Quick start](#quick-start): a coding assistant does the work in about fifteen minutes. |

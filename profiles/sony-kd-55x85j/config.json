@@ -1,0 +1,5 @@
+{
+  "live_tv_package": "com.sony.dtv.tvx",
+  "hidden_apps": ["com.sony.dtv.tvx"],
+  "show_inputs_pill": true
+}

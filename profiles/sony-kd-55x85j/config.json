@@ -5,6 +5,7 @@
   "boot_to_live_tv": true,
   "dock_apps": [
     "com.sony.dtv.tvx",
+    "com.ib.player",
     "com.netflix.ninja",
     "com.amazon.amazonvideo.livingroom",
     "com.google.android.youtube.tv",
